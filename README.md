@@ -6,6 +6,10 @@ ZFRONT is a browser zombie defense game. Zombies wade out of the sea at night an
 
 Open `index.html` in a browser. It is a single self-contained file with no build step and no dependencies.
 
+## Deploy
+
+The `Dockerfile` serves the game with nginx on port 80. On Northflank, create a combined service from this repository, choose the Dockerfile build, and expose port 80 as public HTTP.
+
 ## Status
 
 Front end prototype. Not connected to a back end yet.
@@ -20,3 +24,7 @@ Front end prototype. Not connected to a back end yet.
 - Click a slot (or press its number), then click the map to place. Drag to paint barriers
 - Click a placed unit to upgrade or sell it
 - Space starts the wave, P pauses, Esc cancels
+
+## Contact
+
+moneyfront@proton.me

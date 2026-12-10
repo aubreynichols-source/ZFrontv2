@@ -85,6 +85,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .tog[aria-checked=true]{background:var(--green)}.tog[aria-checked=true]::after{transform:translateX(20px)}
 .seg{display:flex;gap:4px}.seg button{height:28px;padding:0 9px;border-radius:14px;background:rgba(255,255,255,.1);font-size:12px;font-weight:600}.seg button[aria-pressed=true]{background:#fff;color:#1b2330}
 .who{font-size:13px;opacity:.9;margin-top:14px}
+.contact{font-size:12px!important;opacity:.8;margin:14px auto 0!important;-webkit-user-select:text;user-select:text}.contact a{color:#9fd8ff}
 #card{text-align:center;max-width:430px;width:100%}
 .logo{font-size:clamp(54px,13vw,88px);font-weight:600;line-height:1;margin:0;letter-spacing:.01em;-webkit-text-stroke:10px #1b2330;paint-order:stroke fill;text-shadow:0 6px 0 #1b2330}
 .logo span{color:var(--red)}
@@ -193,8 +194,8 @@ const Z={
  boss:{hp:7000,sp:.55,dmg:160,armor:6,bounty:200,size:18}
 };
 const STAGES=[
- {name:'Landing beach',budget:450,sandDepth:11,landing:[10,34],
-  open:[[9,22,19,22,14.5],[19,22,33,20,9.5],[33,20,47,24,7],[47,24,62,21,5.8],[62,21,80,22,5.2]],block:[[36,21,2.4],[55,23,1.6]]},
+ {name:'Landing beach',budget:550,sandDepth:11,landing:[8,36],
+  open:[[9,22,19,22,17],[19,22,33,20,13.5],[33,20,47,24,11],[47,24,62,21,9.5],[62,21,80,22,8.5]],block:[[36,20,2.6],[55,24,1.9],[46,30,1.5]]},
  {name:'Dune gaps',budget:600,sandDepth:99,landing:[8,37],
   open:[[9,22,18,22,14],[18,14,34,10,5],[34,10,46,14,4.5],[46,14,50,30,4.5],[50,30,64,34,4.5],[64,34,80,26,4.5]],block:[[26,12,1.6]]},
  {name:'Split road',budget:850,sandDepth:9,landing:[4,41],
@@ -804,9 +805,10 @@ function showMenu(){
  '<div class="rowc">'+THEME_ORDER.map(t=>'<button class="sw" data-theme="'+t+'" aria-pressed="'+(G.theme===t)+'"><i style="background:'+THEMES[t].sw+'"></i>'+THEMES[t].name+'</button>').join('')+'</div>'+
  '<div class="rowc"><button class="sub" id="mSet">Settings</button><button class="sub" id="mOut">'+(save.name==='Guest'?'Sign in':'Sign out')+'</button></div>'+
  '<div class="who">Playing as '+esc(save.name||'Guest')+', level '+level()+'</div>'+
- '<div class="rowc"><span class="lbl">Jump to a stage</span>'+STAGES.map((s,i)=>'<button class="dot" data-stage="'+i+'" title="'+s.name+'">'+(i+1)+(save.stars[i]?'<small>'+'★'.repeat(save.stars[i])+'</small>':'')+'</button>').join('')+'</div>';
+ '<div class="rowc"><span class="lbl">Jump to a stage</span>'+STAGES.map((s,i)=>'<button class="dot" data-stage="'+i+'" title="'+s.name+'">'+(i+1)+(save.stars[i]?'<small>'+'★'.repeat(save.stars[i])+'</small>':'')+'</button>').join('')+'</div>'+CONTACT;
  $('overlay').hidden=false;wireCard();$('mSet').onclick=()=>showSettings('menu');$('mOut').onclick=()=>{save.name='';persist();showLogin('in');};updateHud(true);setTip();
 }
+const CONTACT='<p class="contact">Contact: <a href="mailto:moneyfront@proton.me">moneyfront@proton.me</a></p>';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function backdrop(){G.phase='menu';G.select=null;G.build=null;G.aim=null;if(G.stage!==0||!G.waves.length){G.stage=0;genStage(0);}resetRun(0);}
 function showLogin(mode){
@@ -819,7 +821,7 @@ function showLogin(mode){
  '<p class="err" id="fErr"></p>'+
  '<button class="big" id="fGo">'+(up?'Create account':'Sign in')+'</button>'+
  '<div class="rowc"><button class="sub" id="fGuest">Play as guest</button></div>'+
- '<p class="note">Accounts are not connected yet. This screen is front end only: nothing you type is sent anywhere, your password is not kept, and only your display name is saved on this device.</p>';
+ '<p class="note">Accounts are not connected yet. This screen is front end only: nothing you type is sent anywhere, your password is not kept, and only your display name is saved on this device.</p>'+CONTACT;
  $('overlay').hidden=false;updateHud(true);setTip();
  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>showLogin(t.dataset.m));
  $('fGuest').onclick=()=>{save.name='Guest';persist();showMenu();};
@@ -840,7 +842,7 @@ function showSettings(from){
  '<div class="set"><div>Blood stains</div>'+tog('sBlood',save.blood)+'</div>'+
  '<div class="set"><div>Sea fog</div>'+tog('sFog',save.fog)+'</div>'+
  '<div class="set"><div>Progress<small>Level '+level()+', '+save.stars.reduce((a,b)=>a+b,0)+' stars</small></div><div class="seg" id="sResetBox"><button id="sReset">Reset</button></div></div>'+
- '</div><div class="rowc"><button class="big" id="sBack">'+(from==='game'?'Back to game':'Back')+'</button></div>';
+ '</div><div class="rowc"><button class="big" id="sBack">'+(from==='game'?'Back to game':'Back')+'</button></div>'+CONTACT;
  $('overlay').hidden=false;wireCard();
  $('sBright').oninput=e=>{save.bright=+e.target.value;};$('sBright').onchange=persist;
  for(const [id,key] of [['sBlood','blood'],['sFog','fog']])$(id).onclick=e=>{save[key]=!save[key];e.currentTarget.setAttribute('aria-checked',save[key]);persist();};
